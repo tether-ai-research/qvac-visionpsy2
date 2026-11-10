@@ -1,0 +1,19 @@
+# Model weights (download with scripts/download.sh)
+models/**/*.gguf
+models/**/*.gguf.tmp
+models/**/.cache/
+
+# Upstream llama.cpp checkout + builds (created by scripts/build.sh)
+/llama.cpp/
+
+# Local runtime
+logs/
+*.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS / editor
+.DS_Store
+*.swp

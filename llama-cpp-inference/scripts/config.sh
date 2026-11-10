@@ -1,0 +1,23 @@
+# VisionPsy2 - shared settings for the llama.cpp scripts.
+# Pick the model with MODEL=490M (default) or MODEL=850M.
+MODEL="${MODEL:-490M}"
+case "${MODEL^^}" in
+  490M) MODEL_NAME="VisionPsy2-490M" ;;
+  850M) MODEL_NAME="VisionPsy2-850M" ;;
+  *)
+    echo "ERROR: MODEL must be 490M or 850M, got: $MODEL" >&2
+    exit 1
+    ;;
+esac
+GGUF_REPO="qvac/${MODEL_NAME}-GGUF"
+MODEL_DIR="${MODEL_DIR:-models/${MODEL^^}}"
+# Language-model quantization. Available in the GGUF repos: q4_0 (default), q4_k_m-imat,
+# iq4_xs-imat, iq4_nl-imat, q5_k_m, q5_k_m-imat, q8_0, bf16, fp32.
+QUANT="${QUANT:-q4_0}"
+LM_FILE="${MODEL_NAME}-${QUANT}.gguf"
+MMPROJ_FILE="mmproj-${MODEL_NAME}-q8.gguf"
+
+# Upstream llama.cpp release the scripts were tested with. Qwen3.5 (qwen35 LM
+# + qwen3vl_merger mmproj) is supported upstream; no patches are needed.
+LLAMA_CPP_REPO="${LLAMA_CPP_REPO:-https://github.com/ggml-org/llama.cpp}"
+LLAMA_CPP_TAG="${LLAMA_CPP_TAG:-b11938}"
