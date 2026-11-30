@@ -28,7 +28,7 @@ def main():
                     help="local path or http(s) URL")
     ap.add_argument("--prompt", default="Please describe the image.")
     ap.add_argument("--max-tokens", type=int, default=256)
-    ap.add_argument("--max-model-len", type=int, default=16384)
+    ap.add_argument("--max-model-len", type=int, default=131072)
     ap.add_argument("--gpu-memory-utilization", type=float, default=0.5)
     ap.add_argument("--sample", action="store_true",
                     help="temperature 0.7 / top_p 0.8 / top_k 20 / presence_penalty 1.5 instead of greedy")

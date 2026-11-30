@@ -25,8 +25,11 @@ PROMPT="${PROMPT:-Please describe the image.}"
 MAX_TOKENS="${MAX_TOKENS:-256}"
 NGL="${NGL:-$DEFAULT_NGL}"
 THREADS="${THREADS:-8}"
-CTX="${CTX:-8192}"
-TEMP="${TEMP:-0}"
+CTX="${CTX:-131072}"
+SAMPLE="${SAMPLE:-0}"
+
+SAMPLING=(--temp 0)
+[[ "$SAMPLE" == "1" ]] && SAMPLING=(--temp 0.7 --top-p 0.8 --top-k 20 --presence-penalty 1.5)
 
 die() { echo "ERROR: $*" >&2; exit 1; }
 
@@ -43,7 +46,7 @@ echo "  LM:       $LM"
 echo "  mmproj:   $MMPROJ"
 echo "  image:    $IMAGE"
 echo "  prompt:   $PROMPT"
-echo "  ngl: $NGL   threads: $THREADS   ctx: $CTX   max_tokens: $MAX_TOKENS   temp: $TEMP"
+echo "  ngl: $NGL   threads: $THREADS   ctx: $CTX   max_tokens: $MAX_TOKENS   sample: $SAMPLE"
 echo "================================="
 
 STDERR_FILE=$(mktemp)
@@ -58,9 +61,11 @@ set +e
   --image "$IMAGE" \
   -p "$PROMPT" \
   -n "$MAX_TOKENS" \
-  --temp "$TEMP" \
+  "${SAMPLING[@]}" \
   -t "$THREADS" \
   -c "$CTX" \
+  --image-min-tokens "$IMAGE_MIN_TOKENS" \
+  --image-max-tokens "$IMAGE_MAX_TOKENS" \
   --jinja \
   -ngl "$NGL" \
   >"$STDOUT_FILE" 2>"$STDERR_FILE"

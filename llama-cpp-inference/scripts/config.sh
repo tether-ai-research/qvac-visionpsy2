@@ -11,11 +11,14 @@ case "${MODEL^^}" in
 esac
 GGUF_REPO="qvac/${MODEL_NAME}-GGUF"
 MODEL_DIR="${MODEL_DIR:-models/${MODEL^^}}"
-# Language-model quantization. Available in the GGUF repos: q4_0 (default), q4_k_m-imat,
-# iq4_xs-imat, iq4_nl-imat, q5_k_m, q5_k_m-imat, q8_0, bf16, fp32.
-QUANT="${QUANT:-q4_0}"
+# Language-model quantization. Available in the GGUF repos: q4_k_m-imat (default), q4_0,
+# iq4_xs-imat, iq4_nl-imat, q5_k_m, q5_k_m-imat, q8_0, bf16, fp32 (490M only).
+QUANT="${QUANT:-q4_k_m-imat}"
 LM_FILE="${MODEL_NAME}-${QUANT}.gguf"
 MMPROJ_FILE="mmproj-${MODEL_NAME}-q8.gguf"
+# Visual-token budget per image used in the evaluation.
+IMAGE_MIN_TOKENS="${IMAGE_MIN_TOKENS:-16}"
+IMAGE_MAX_TOKENS="${IMAGE_MAX_TOKENS:-16384}"
 
 # Upstream llama.cpp release the scripts were tested with. Qwen3.5 (qwen35 LM
 # + qwen3vl_merger mmproj) is supported upstream; no patches are needed.

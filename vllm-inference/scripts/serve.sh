@@ -10,7 +10,7 @@ CKPT="${CKPT:-$MODEL_ID}"
 HOST="${HOST:-127.0.0.1}"    # set HOST=0.0.0.0 to accept connections from other machines
 PORT="${PORT:-8000}"
 API_KEY="${API_KEY:-}"       # optional: require this bearer token on every request
-MAX_MODEL_LEN="${MAX_MODEL_LEN:-16384}"
+MAX_MODEL_LEN="${MAX_MODEL_LEN:-131072}"
 GPU_MEM_UTIL="${GPU_MEM_UTIL:-0.90}"
 LIMIT_MM_IMAGE="${LIMIT_MM_IMAGE:-4}"
 

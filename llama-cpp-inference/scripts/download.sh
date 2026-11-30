@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download the GGUF pair (language model at QUANT, default q4_0, + Q8 mmproj) for MODEL=490M|850M.
+# Download the GGUF pair (language model at QUANT, default q4_k_m-imat, + Q8_0 mmproj) for MODEL=490M|850M.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

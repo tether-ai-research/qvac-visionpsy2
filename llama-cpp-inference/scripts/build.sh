@@ -36,9 +36,12 @@ case "${BACKEND,,}" in
 esac
 
 rm -rf "${BUILD:?}"
+# The server's prebuilt web UI is fetched by build number, which a shallow clone reports
+# as b1, so the download fails. The scripts only use the OpenAI-compatible API.
 cmake -S "$LLAMA" -B "$BUILD" -DCMAKE_BUILD_TYPE=Release \
   "${CMAKE_EXTRA[@]}" \
   -DLLAMA_CURL=OFF \
+  -DLLAMA_USE_PREBUILT_UI=OFF \
   -DLLAMA_BUILD_TESTS=OFF
 cmake --build "$BUILD" --target llama-mtmd-cli llama-server -j"$(nproc 2>/dev/null || echo 4)"
 echo "Done: $BUILD/bin/llama-mtmd-cli, $BUILD/bin/llama-server"
