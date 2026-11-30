@@ -32,7 +32,7 @@ MODEL=850M ./scripts/serve.sh                          # 127.0.0.1:8000, served 
 python client.py --model VisionPsy2-850M --image ../assets/demo.jpg --prompt "Describe the image."
 ```
 
-`serve.sh` options: `HOST` (127.0.0.1), `PORT` (8000), `API_KEY` (none), `MAX_MODEL_LEN` (16384),
+`serve.sh` options: `HOST` (127.0.0.1), `PORT` (8000), `API_KEY` (none), `MAX_MODEL_LEN` (131072),
 `GPU_MEM_UTIL` (0.90), `LIMIT_MM_IMAGE` (images per request, 4).
 
 The server listens on localhost only by default. To reach it from another machine, set

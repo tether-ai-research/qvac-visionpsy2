@@ -5,10 +5,10 @@
 ```
 models/
 ├── 490M/
-│   ├── VisionPsy2-490M-q4_0.gguf
+│   ├── VisionPsy2-490M-q4_k_m-imat.gguf
 │   └── mmproj-VisionPsy2-490M-q8.gguf
 └── 850M/
-    ├── VisionPsy2-850M-q4_0.gguf
+    ├── VisionPsy2-850M-q4_k_m-imat.gguf
     └── mmproj-VisionPsy2-850M-q8.gguf
 ```
 

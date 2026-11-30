@@ -21,7 +21,7 @@ MMPROJ="${MMPROJ:-$MODEL_DIR/$MMPROJ_FILE}"
 HOST="${HOST:-127.0.0.1}"    # set HOST=0.0.0.0 to accept connections from other machines
 PORT="${PORT:-8080}"
 API_KEY="${API_KEY:-}"       # optional: require this bearer token on every request
-CTX="${CTX:-8192}"
+CTX="${CTX:-131072}"
 NGL="${NGL:-$DEFAULT_NGL}"
 
 die() { echo "ERROR: $*" >&2; exit 1; }
@@ -43,6 +43,8 @@ exec "$SERVER" \
   --alias "$MODEL_NAME" \
   -c "$CTX" \
   -ngl "$NGL" \
+  --image-min-tokens "$IMAGE_MIN_TOKENS" \
+  --image-max-tokens "$IMAGE_MAX_TOKENS" \
   --jinja \
   --chat-template-kwargs '{"enable_thinking":false}' \
   --host "$HOST" --port "$PORT" \
