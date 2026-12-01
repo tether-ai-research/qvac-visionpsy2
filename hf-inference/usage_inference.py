@@ -22,6 +22,28 @@ MODELS = {"490M": "qvac/VisionPsy2-490M", "850M": "qvac/VisionPsy2-850M"}
 SAMPLING = dict(do_sample=True, temperature=0.7, top_p=0.8, top_k=20)
 
 
+def load_model(model, dtype="bfloat16", device_map="auto"):
+    """(processor, model) for a size shortcut (490M / 850M), a Hub repo id or a local folder."""
+    model_id = MODELS.get(model.upper(), model)
+    processor = AutoProcessor.from_pretrained(model_id)
+    model = AutoModelForImageTextToText.from_pretrained(
+        model_id, dtype=getattr(torch, dtype), device_map=device_map,
+    ).eval()
+    return processor, model
+
+
+def generate(processor, model, messages, max_new_tokens=256, sample=False):
+    """Answer one chat (non-thinking mode); greedy unless sample=True."""
+    inputs = processor.apply_chat_template(
+        messages, add_generation_prompt=True, tokenize=True, return_dict=True,
+        return_tensors="pt", enable_thinking=False,
+    ).to(model.device)
+    gen = SAMPLING if sample else dict(do_sample=False)
+    with torch.inference_mode():
+        out = model.generate(**inputs, max_new_tokens=max_new_tokens, **gen)
+    return processor.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default="850M", help="850M | 490M | Hub repo id | local folder")
@@ -35,10 +57,7 @@ def main():
     args = ap.parse_args()
 
     model_id = MODELS.get(args.model.upper(), args.model)
-    processor = AutoProcessor.from_pretrained(model_id)
-    model = AutoModelForImageTextToText.from_pretrained(
-        model_id, dtype=getattr(torch, args.dtype), device_map="auto",
-    ).eval()
+    processor, model = load_model(model_id, dtype=args.dtype)
 
     # Image first, then the question. enable_thinking=False keeps the model in
     # non-thinking mode (also the template default; passed here to be explicit).
@@ -47,15 +66,7 @@ def main():
         {"type": "image", "url": image},
         {"type": "text", "text": args.prompt},
     ]}]
-    inputs = processor.apply_chat_template(
-        messages, add_generation_prompt=True, tokenize=True, return_dict=True,
-        return_tensors="pt", enable_thinking=False,
-    ).to(model.device)
-
-    gen = SAMPLING if args.sample else dict(do_sample=False)
-    with torch.inference_mode():
-        out = model.generate(**inputs, max_new_tokens=args.max_new_tokens, **gen)
-    text = processor.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+    text = generate(processor, model, messages, args.max_new_tokens, args.sample)
 
     print(f"==== VisionPsy2 - transformers ({model_id}) ====")
     print("---- model output ----")
