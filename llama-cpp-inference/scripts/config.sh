@@ -1,6 +1,6 @@
 # VisionPsy2 - shared settings for the llama.cpp scripts.
-# Pick the model with MODEL=490M (default) or MODEL=850M.
-MODEL="${MODEL:-490M}"
+# Pick the model with MODEL=850M (default) or MODEL=490M.
+MODEL="${MODEL:-850M}"
 case "${MODEL^^}" in
   490M) MODEL_NAME="VisionPsy2-490M" ;;
   850M) MODEL_NAME="VisionPsy2-850M" ;;

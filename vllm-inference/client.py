@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Query a running VisionPsy2 vLLM server (scripts/serve.sh) through the OpenAI API.
 
-    python client.py --model VisionPsy2-490M --image ../assets/demo.jpg --prompt "Describe the image."
+    python client.py --model VisionPsy2-850M --image ../assets/demo.jpg --prompt "Describe the image."
 """
 import argparse
 import os
@@ -17,7 +17,7 @@ ROOT = osp.dirname(osp.abspath(__file__))
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default="http://localhost:8000/v1")
-    ap.add_argument("--model", default="VisionPsy2-490M", help="served model name")
+    ap.add_argument("--model", default="VisionPsy2-850M", help="served model name")
     ap.add_argument("--image", default=osp.join(ROOT, "..", "assets", "demo.jpg"))
     ap.add_argument("--prompt", default="Please describe the image.")
     ap.add_argument("--max-tokens", type=int, default=256)

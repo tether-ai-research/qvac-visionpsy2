@@ -6,7 +6,7 @@ release (`b11938`, set in `scripts/config.sh`) and builds it. Nothing is patched
 
 | Model | Language model | Vision projector | GGUF repo |
 |-------|----------------|------------------|-----------|
-| VisionPsy2-490M | `VisionPsy2-490M-q4_k_m-imat.gguf` (244 MB) | `mmproj-VisionPsy2-490M-q8.gguf` (116 MB) | [qvac/VisionPsy2-490M-GGUF](https://huggingface.co/qvac/VisionPsy2-490M-GGUF) |
+| VisionPsy2-490M | `VisionPsy2-490M-q4_k_m-imat.gguf` (244 MB) | `mmproj-VisionPsy2-490M-q8.gguf` (114 MB) | [qvac/VisionPsy2-490M-GGUF](https://huggingface.co/qvac/VisionPsy2-490M-GGUF) |
 | VisionPsy2-850M | `VisionPsy2-850M-q4_k_m-imat.gguf` (464 MB) | `mmproj-VisionPsy2-850M-q8.gguf` (114 MB) | [qvac/VisionPsy2-850M-GGUF](https://huggingface.co/qvac/VisionPsy2-850M-GGUF) |
 
 Other language-model quantizations in the same repos can be selected with `QUANT=` in every script
@@ -39,8 +39,8 @@ used below is unaffected.
 ## 2. Download weights
 
 ```bash
-./scripts/download.sh                 # -> models/490M/   (needs the `hf` CLI: pip install -U huggingface_hub)
-MODEL=850M ./scripts/download.sh      # -> models/850M/
+./scripts/download.sh                 # -> models/850M/   (needs the `hf` CLI: pip install -U huggingface_hub)
+MODEL=490M ./scripts/download.sh      # -> models/490M/
 QUANT=q8_0 ./scripts/download.sh      # another quantization (then run infer.sh with the same QUANT)
 ```
 
@@ -48,14 +48,14 @@ QUANT=q8_0 ./scripts/download.sh      # another quantization (then run infer.sh 
 
 ```bash
 ./scripts/infer.sh
-MODEL=850M IMAGE=my.jpg PROMPT="What does the sign say?" ./scripts/infer.sh
+MODEL=490M IMAGE=my.jpg PROMPT="What does the sign say?" ./scripts/infer.sh
 BACKEND=cpu THREADS=16 ./scripts/infer.sh
 SAMPLE=1 ./scripts/infer.sh           # temp 0.7 / top_p 0.8 / top_k 20 / presence_penalty 1.5
 ```
 
 | Variable | Default | Meaning |
 |----------|---------|---------|
-| `MODEL` | `490M` | `490M` or `850M` |
+| `MODEL` | `850M` | `850M` or `490M` |
 | `QUANT` | `q4_k_m-imat` | language-model quantization (see table above) |
 | `LM`, `MMPROJ` | `models/<MODEL>/...` | explicit GGUF paths |
 | `IMAGE` / `PROMPT` | demo image / describe | input |
@@ -67,8 +67,8 @@ SAMPLE=1 ./scripts/infer.sh           # temp 0.7 / top_p 0.8 / top_k 20 / presen
 Equivalent raw command:
 
 ```bash
-llama-mtmd-cli -m models/490M/VisionPsy2-490M-q4_k_m-imat.gguf \
-  --mmproj models/490M/mmproj-VisionPsy2-490M-q8.gguf \
+llama-mtmd-cli -m models/850M/VisionPsy2-850M-q4_k_m-imat.gguf \
+  --mmproj models/850M/mmproj-VisionPsy2-850M-q8.gguf \
   --image ../assets/demo.jpg -p "Please describe the image." \
   -n 256 -c 131072 --temp 0 --jinja -ngl 99 \
   --image-min-tokens 16 --image-max-tokens 16384
@@ -80,8 +80,8 @@ The context and image-token settings are the ones used in the evaluation.
 ## 4. Server
 
 ```bash
-MODEL=850M ./scripts/serve.sh         # OpenAI-compatible llama-server on 127.0.0.1:8080
-python ../vllm-inference/client.py --base-url http://localhost:8080/v1 --model VisionPsy2-850M
+./scripts/serve.sh                    # OpenAI-compatible llama-server on 127.0.0.1:8080
+python ../vllm-inference/client.py --base-url http://localhost:8080/v1
 ```
 
 `serve.sh` passes `--jinja --chat-template-kwargs '{"enable_thinking":false}'` and the same image-token

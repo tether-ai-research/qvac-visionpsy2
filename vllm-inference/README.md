@@ -16,10 +16,10 @@ Override the version with `VLLM_VERSION=...`, or the exact wheel with `VLLM_PACK
 ## One-shot inference (offline engine)
 
 ```bash
-./scripts/infer.sh                                     # VisionPsy2-490M
-MODEL=850M ./scripts/infer.sh
-MODEL=850M IMAGE=my.jpg PROMPT="Read all the text." MAX_TOKENS=512 ./scripts/infer.sh
-CKPT=/path/to/local/VisionPsy2-490M ./scripts/infer.sh
+./scripts/infer.sh                                     # VisionPsy2-850M
+MODEL=490M ./scripts/infer.sh
+IMAGE=my.jpg PROMPT="Read all the text." MAX_TOKENS=512 ./scripts/infer.sh
+CKPT=/path/to/local/VisionPsy2-850M ./scripts/infer.sh
 SAMPLE=1 ./scripts/infer.sh                            # temp 0.7 / top_p 0.8 / top_k 20 / presence_penalty 1.5
 ```
 
@@ -28,7 +28,7 @@ SAMPLE=1 ./scripts/infer.sh                            # temp 0.7 / top_p 0.8 / 
 ## OpenAI-compatible server
 
 ```bash
-MODEL=850M ./scripts/serve.sh                          # 127.0.0.1:8000, served as "VisionPsy2-850M"
+./scripts/serve.sh                                     # 127.0.0.1:8000, served as "VisionPsy2-850M"
 python client.py --model VisionPsy2-850M --image ../assets/demo.jpg --prompt "Describe the image."
 ```
 
