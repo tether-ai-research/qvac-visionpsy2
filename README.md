@@ -215,7 +215,7 @@ Or use the standard Transformers API directly (run from `hf-inference/`):
 import torch
 from transformers import AutoModelForImageTextToText, AutoProcessor
 
-model_id = "qvac/VisionPsy2-490M"  # or qvac/VisionPsy2-850M
+model_id = "qvac/VisionPsy2-850M"  # or qvac/VisionPsy2-490M
 processor = AutoProcessor.from_pretrained(model_id)
 model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=torch.bfloat16, device_map="auto")
 
