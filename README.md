@@ -390,7 +390,7 @@ qvac-visionpsy2/
 │   ├── README.md
 │   ├── run_eval.sh              # entry point
 │   ├── models.json              # evaluated models and revisions
-│   └── expected_results.json    # scores this setup produces
+│   └── model_card_scores.json   # scores on the model cards
 ├── hf-inference/
 │   ├── README.md
 │   ├── usage_inference.py       # transformers inference

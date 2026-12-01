@@ -15,7 +15,6 @@ fi
 exec "$PY" -m vp2eval.run \
   --config "$EVAL_DIR/models.json" \
   --inference-repo "$ROOT" \
-  --reference "expected=$EVAL_DIR/expected_results.json" \
   --reference "model_card=$EVAL_DIR/model_card_scores.json" \
   --work-dir "$EVAL_DIR/results" \
   "$@"

@@ -10,7 +10,7 @@ This folder reproduces the benchmark scores on the VisionPsy2 model cards:
 | [qvac/VisionPsy2-490M-GGUF](https://huggingface.co/qvac/VisionPsy2-490M-GGUF) | 9 GGUF quantizations, 25 benchmarks |
 
 One command downloads the model and the benchmark data, runs the model, scores the answers with
-an LLM judge and writes a score table next to the expected scores:
+an LLM judge and writes a score table next to the scores on the model cards:
 
 ```bash
 eval/run_eval.sh --model VisionPsy2-850M --backend vllm
@@ -28,13 +28,12 @@ commit pinned in [`pyproject.toml`](../pyproject.toml), so every user runs the s
 |---|---|
 | `run_eval.sh` | the entry point |
 | `models.json` | the evaluated models: Hugging Face repos and revisions, GGUF quantizations |
-| `expected_results.json` | the scores this setup produces (see [Expected results](#expected-results)) |
-| `model_card_scores.json` | the scores on the model cards |
+| `model_card_scores.json` | the scores on the model cards (see [Model-card scores](#model-card-scores)) |
 
 ## Requirements
 
-- Linux with NVIDIA GPUs. The expected results were measured on one node with 8x H100 80GB. A
-  single GPU also works, it just takes longer.
+- Linux with NVIDIA GPUs. The run times below are for one node with 8x H100 80GB. A single GPU
+  also works, it just takes longer.
 - A GPU with at least 48 GB of memory for the LLM judge,
   [Qwen/Qwen3.6-27B-FP8](https://huggingface.co/Qwen/Qwen3.6-27B-FP8). With smaller GPUs, split
   the judge over two of them (`--judge-tp 2`) or point to a judge you already run (`--judge-url`).
@@ -116,7 +115,7 @@ interrupted run, start the same command again.
 Results of a run, for example `eval/results/VisionPsy2-850M_vllm/`:
 
 ```
-scores.csv      # benchmark, score, expected, delta_expected, model_card, delta_model_card
+scores.csv      # benchmark, score, model_card, delta_model_card
 MMStar/         # one folder per benchmark: predictions (.xlsx), judge outputs, score files
 ...
 CCOCR/          # the 39 CC-OCR subsets
@@ -217,26 +216,13 @@ The scores use VLMEvalKit's prompts and scorers, except for the following:
 - transformers and llama.cpp compute differently from vLLM (kernels, and image preprocessing in
   llama.cpp), so their scores differ slightly from the vLLM ones.
 
-## Expected results
+## Model-card scores
 
-`expected_results.json` holds the scores of every model with vLLM and with every GGUF
-quantization, measured with this setup (the model revisions in `models.json`, the pinned evaluation
-library, 8x H100 80GB). `scores.csv` lists them next to your scores (`expected`, `delta_expected`);
-a run of your own should land within the run-to-run variation described above. The transformers
-backend scores within a few tenths of a point of vLLM on average; compare it with the vLLM numbers.
-The 25-benchmark averages (MME counted once, as (MME-P + MME-C) / 2):
-
-| Model | vLLM | GGUF bf16 |
-|---|---:|---:|
-| VisionPsy2-850M | 68.96 | 68.91 |
-| VisionPsy2-490M | 61.20 | 60.81 |
-
-GGUF quantizations (`--backend llama.cpp`):
-
-| Model | bf16 | fp32 | q8_0 | q5_k_m | q5_k_m-imat | q4_k_m-imat | iq4_xs-imat | iq4_nl-imat | q4_0 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| VisionPsy2-850M | 68.91 | - | 68.85 | 68.69 | 68.78 | 68.71 | 68.36 | 68.12 | 67.43 |
-| VisionPsy2-490M | 60.81 | 60.78 | 60.85 | 60.82 | 60.94 | 60.33 | 60.57 | 60.66 | 60.41 |
+`model_card_scores.json` holds the per-benchmark scores reported on the four model cards (BF16
+checkpoints, and every GGUF quantization). `scores.csv` lists them next to your scores
+(`model_card`, `delta_model_card`). The vLLM and transformers backends are compared with the BF16
+card, `llama.cpp` with the GGUF card of the chosen quantization. A run lands close to the card on
+average; single benchmarks can differ by the run-to-run variation described above.
 
 ## Troubleshooting
 
