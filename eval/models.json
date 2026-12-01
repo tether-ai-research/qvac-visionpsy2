@@ -4,14 +4,14 @@
       "hf": "qvac/VisionPsy2-850M",
       "hf_revision": "12c93a1671fa80150bfe9246f14f3b3f87e493b7",
       "gguf": "qvac/VisionPsy2-850M-GGUF",
-      "gguf_revision": "477cbc5dbf83a21ba127baa790f23b07658f0a1b",
+      "gguf_revision": "888d7e8dc1ae71271739e2b3c6425823af4d1338",
       "quants": ["bf16", "q8_0", "q5_k_m", "q5_k_m-imat", "q4_k_m-imat", "iq4_xs-imat", "iq4_nl-imat", "q4_0"]
     },
     "VisionPsy2-490M": {
       "hf": "qvac/VisionPsy2-490M",
       "hf_revision": "b2f5f71baa73945c8dd1e087a4420b83451c96de",
       "gguf": "qvac/VisionPsy2-490M-GGUF",
-      "gguf_revision": "8f38d89ef8fc2ad10a78e2a52f97dabc85395752",
+      "gguf_revision": "3c0503b5e900b649c2ab5fbfb8fc5cec0d529ed4",
       "quants": ["bf16", "fp32", "q8_0", "q5_k_m", "q5_k_m-imat", "q4_k_m-imat", "iq4_xs-imat", "iq4_nl-imat", "q4_0"]
     }
   }
