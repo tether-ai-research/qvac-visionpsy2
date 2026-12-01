@@ -85,5 +85,6 @@ python ../vllm-inference/client.py --base-url http://localhost:8080/v1
 ```
 
 `serve.sh` passes `--jinja --chat-template-kwargs '{"enable_thinking":false}'` and the same image-token
-limits as `infer.sh`. It also reads `HOST` (127.0.0.1), `PORT` (8080), `API_KEY` (none), `CTX` and `NGL`. The server listens on
+limits as `infer.sh`. It also reads `HOST` (127.0.0.1), `PORT` (8080), `API_KEY` (none), `CTX`, `NGL` and
+`SERVE_ARGS` (extra `llama-server` arguments). The server listens on
 localhost only by default. To reach it from another machine, set `HOST=0.0.0.0` and an `API_KEY`.

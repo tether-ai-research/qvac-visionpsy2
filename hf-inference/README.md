@@ -27,6 +27,9 @@ python usage_inference.py --model /path/to/local/VisionPsy2-850M --max-new-token
 | `--sample` | off | sample with `temperature 0.7, top_p 0.8, top_k 20` instead of greedy |
 | `--dtype` | `bfloat16` | `bfloat16`, `float16` or `float32` |
 
+`usage_inference.py` also exposes `load_model()` and `generate()` for reuse (the benchmark
+evaluation in [`eval/`](../eval/README.md) runs the transformers backend through them).
+
 ## Using the API directly
 
 ```python

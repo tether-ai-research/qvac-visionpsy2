@@ -100,6 +100,7 @@ The evaluation covers **26 public benchmarks** in four capability areas (the per
 below shows the grouping). An area score is the mean of its benchmarks, and **Overall** is the
 average over the 26 benchmarks, with MME perception (MME-P) and cognition (MME-C) combined into a
 single MME score ((MME-P + MME-C) / 2).
+To reproduce the VisionPsy2 model-card scores yourself, see [eval/](eval/README.md).
 
 <p align="center">
   <img src="assets/490m_capabilities.png" alt="VisionPsy2-490M capability scores against similar-size VLMs" width="850"/>
@@ -379,11 +380,17 @@ await unloadModel({ modelId });
 qvac-visionpsy2/
 ├── README.md
 ├── LICENSE
+├── pyproject.toml               # pip install ".[eval]" installs the evaluation library
 ├── assets/
 │   ├── demo.jpg                 # demo image used by all runtimes
 │   ├── frontier.gif             # size vs score figure (top of this README)
 │   ├── 490m_capabilities.png    # capability scores, VisionPsy2-490M vs similar-size VLMs
 │   └── speed_vs_score.gif       # on-phone speed vs score (animated)
+├── eval/                        # benchmark evaluation (reproduces the model-card scores)
+│   ├── README.md
+│   ├── run_eval.sh              # entry point
+│   ├── models.json              # evaluated models and revisions
+│   └── model_card_scores.json   # scores on the model cards
 ├── hf-inference/
 │   ├── README.md
 │   ├── usage_inference.py       # transformers inference
@@ -444,7 +451,7 @@ python vllm-inference/client.py --base-url http://<server>:8000/v1 --api-key my-
 | llama.cpp | — | CUDA GPU + `nvcc`, or CPU | upstream llama.cpp `b11938` |
 | QVAC SDK | — (Node.js) | GPU or CPU | `@qvac/sdk@0.24.0` + `bare-runtime-<platform>` |
 
-> For older CUDA drivers with vLLM, override the wheel: `VLLM_PACKAGE=<cu129 wheel URL> ./scripts/setup.sh`.
+> For CUDA 12 drivers with vLLM, use the `+cu129` builds: `CUDA=cu129 ./scripts/setup.sh`.
 
 ---
 
