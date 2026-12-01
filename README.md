@@ -451,7 +451,7 @@ python vllm-inference/client.py --base-url http://<server>:8000/v1 --api-key my-
 | llama.cpp | — | CUDA GPU + `nvcc`, or CPU | upstream llama.cpp `b11938` |
 | QVAC SDK | — (Node.js) | GPU or CPU | `@qvac/sdk@0.24.0` + `bare-runtime-<platform>` |
 
-> For older CUDA drivers with vLLM, override the wheel: `VLLM_PACKAGE=<cu129 wheel URL> ./scripts/setup.sh`.
+> For CUDA 12 drivers with vLLM, use the `+cu129` builds: `CUDA=cu129 ./scripts/setup.sh`.
 
 ---
 

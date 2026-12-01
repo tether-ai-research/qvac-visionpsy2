@@ -10,8 +10,10 @@ Tested with `vllm==0.25.1`.
 source .venv/bin/activate
 ```
 
-Override the version with `VLLM_VERSION=...`, or the exact wheel with `VLLM_PACKAGE=...` (for example a
-`+cu129` build for older CUDA drivers).
+On machines with a CUDA 12 driver, run `CUDA=cu129 ./scripts/setup.sh` (the `+cu129` builds of vLLM
+and PyTorch). transformers is pinned to 5.14.1 (`TRANSFORMERS_VERSION=...`): newer releases break image
+inputs in vLLM 0.25.1. Override the vLLM version with `VLLM_VERSION=...`, or the exact wheel with
+`VLLM_PACKAGE=...`.
 
 ## One-shot inference (offline engine)
 
@@ -33,7 +35,8 @@ python client.py --model VisionPsy2-850M --image ../assets/demo.jpg --prompt "De
 ```
 
 `serve.sh` options: `HOST` (127.0.0.1), `PORT` (8000), `API_KEY` (none), `MAX_MODEL_LEN` (131072),
-`GPU_MEM_UTIL` (0.90), `LIMIT_MM_IMAGE` (images per request, 4).
+`GPU_MEM_UTIL` (0.90), `LIMIT_MM_IMAGE` (images per request, 4; empty for no limit), `SERVE_ARGS`
+(extra `vllm serve` arguments).
 
 The server listens on localhost only by default. To reach it from another machine, set
 `HOST=0.0.0.0` and an `API_KEY`, and pass the same key to the client (`--api-key` or
