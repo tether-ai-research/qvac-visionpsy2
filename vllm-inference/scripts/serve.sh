@@ -33,7 +33,6 @@ echo "==== $MODEL_NAME - vLLM serve ($HOST:$PORT) ===="
 exec vllm serve "$CKPT" \
     --served-model-name "$MODEL_NAME" \
     --max-model-len "$MAX_MODEL_LEN" \
-    --reasoning-parser qwen3 \
     --host "$HOST" --port "$PORT" \
     --gpu-memory-utilization "$GPU_MEM_UTIL" \
     ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"}
