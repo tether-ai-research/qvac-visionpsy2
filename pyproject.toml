@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qvac-visionpsy2"
+version = "0.1.0"
+description = "Inference scripts for the VisionPsy2 vision-language models"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+# Benchmark evaluation (eval/). Pinned commit of the evaluation library.
+eval = ["visionpsy2-evalkit @ git+https://github.com/cdpark92/VisionPsy2-EvalKit@acb412b3b3ef15c5e91a33d36492e2a6cadb97e4"]
+
+[tool.setuptools]
+packages = []
