@@ -219,16 +219,17 @@ The scores use VLMEvalKit's prompts and scorers, except for the following:
 
 ## Expected results
 
-`expected_results.json` holds the scores of every model, backend and quantization measured with
-this setup (the model revisions in `models.json`, the pinned evaluation library, 8x H100 80GB).
-`scores.csv` lists them next to your scores (`expected`, `delta_expected`); a run of your own should
-land within the run-to-run variation described above. The 25-benchmark averages (MME counted once,
-as (MME-P + MME-C) / 2):
+`expected_results.json` holds the scores of every model with vLLM and with every GGUF
+quantization, measured with this setup (the model revisions in `models.json`, the pinned evaluation
+library, 8x H100 80GB). `scores.csv` lists them next to your scores (`expected`, `delta_expected`);
+a run of your own should land within the run-to-run variation described above. The transformers
+backend scores within a few tenths of a point of vLLM on average; compare it with the vLLM numbers.
+The 25-benchmark averages (MME counted once, as (MME-P + MME-C) / 2):
 
-| Model | vLLM | transformers | GGUF bf16 |
-|---|---:|---:|---:|
-| VisionPsy2-850M | 68.96 | - | 68.91 |
-| VisionPsy2-490M | 61.20 | - | 60.81 |
+| Model | vLLM | GGUF bf16 |
+|---|---:|---:|
+| VisionPsy2-850M | 68.96 | 68.91 |
+| VisionPsy2-490M | 61.20 | 60.81 |
 
 GGUF quantizations (`--backend llama.cpp`):
 

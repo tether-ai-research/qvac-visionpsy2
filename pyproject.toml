@@ -13,7 +13,7 @@ dependencies = []
 
 [project.optional-dependencies]
 # Benchmark evaluation (eval/). Pinned commit of the evaluation library.
-eval = ["visionpsy2-evalkit @ git+https://github.com/cdpark92/VisionPsy2-EvalKit@acb412b3b3ef15c5e91a33d36492e2a6cadb97e4"]
+eval = ["visionpsy2-evalkit @ git+https://github.com/cdpark92/VisionPsy2-EvalKit@6ca1e573d9cb5abae85e84addd2850988d4552be"]
 
 [tool.setuptools]
 packages = []
