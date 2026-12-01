@@ -23,6 +23,7 @@ PORT="${PORT:-8080}"
 API_KEY="${API_KEY:-}"       # optional: require this bearer token on every request
 CTX="${CTX:-131072}"
 NGL="${NGL:-$DEFAULT_NGL}"
+SERVE_ARGS="${SERVE_ARGS:-}"    # extra llama-server arguments, e.g. "-np 4"
 
 die() { echo "ERROR: $*" >&2; exit 1; }
 
@@ -34,6 +35,8 @@ export LD_LIBRARY_PATH="$(dirname "$SERVER")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH
 
 EXTRA_ARGS=()
 [[ -n "$API_KEY" ]] && EXTRA_ARGS+=(--api-key "$API_KEY")
+# shellcheck disable=SC2206
+[[ -n "$SERVE_ARGS" ]] && EXTRA_ARGS+=($SERVE_ARGS)
 
 echo "==== $MODEL_NAME - llama-server ($HOST:$PORT) ===="
 
