@@ -19,7 +19,7 @@ eval/run_eval.sh --model VisionPsy2-850M --backend vllm
 The model is run by the inference code of this repository: `vllm-inference/scripts/serve.sh`
 (vLLM), `llama-cpp-inference/scripts/serve.sh` (GGUF with llama.cpp) and
 `hf-inference/usage_inference.py` (transformers). The benchmarks, the LLM judge and the scoring
-come from [VisionPsy2-EvalKit](https://github.com/cdpark92/VisionPsy2-EvalKit), a trimmed fork of
+come from [VisionPsy2-EvalKit](https://github.com/khurramHashmi/VisionPsy2-EvalKit), a trimmed fork of
 [VLMEvalKit](https://github.com/open-compass/VLMEvalKit). `pip install ".[eval]"` installs it at the
 commit pinned in [`pyproject.toml`](../pyproject.toml), so everyone runs the same evaluation code.
 

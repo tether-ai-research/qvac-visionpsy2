@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Evaluate VisionPsy2 on the 25 model-card benchmarks (see eval/README.md), e.g.
+# Evaluate VisionPsy2 on the 26 model-card benchmarks (see eval/README.md), e.g.
 #   eval/run_eval.sh --model VisionPsy2-850M --backend vllm
 #   eval/run_eval.sh --model VisionPsy2-490M --backend llama.cpp --quant q4_k_m-imat
 # Arguments are passed to visionpsy2-eval (eval/run_eval.sh --help lists them).
