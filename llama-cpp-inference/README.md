@@ -58,7 +58,7 @@ SAMPLE=1 ./scripts/infer.sh           # temp 0.7 / top_p 0.8 / top_k 20 / presen
 | `MODEL` | `850M` | `850M` or `490M` |
 | `QUANT` | `q4_k_m-imat` | language-model quantization (see table above) |
 | `LM`, `MMPROJ` | `models/<MODEL>/...` | explicit GGUF paths |
-| `IMAGE` / `PROMPT` | demo image / describe | input |
+| `IMAGE` / `PROMPT` | demo image / describe | input image (local path, or http(s) URL downloaded with `curl`) / prompt |
 | `MAX_TOKENS` / `CTX` | `256` / `131072` | generation budget / context |
 | `IMAGE_MIN_TOKENS` / `IMAGE_MAX_TOKENS` | `16` / `16384` | visual-token budget per image |
 | `SAMPLE` | `0` | `1` = sample with `temp 0.7, top_p 0.8, top_k 20, presence_penalty 1.5` instead of greedy |

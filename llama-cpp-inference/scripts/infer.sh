@@ -36,7 +36,7 @@ die() { echo "ERROR: $*" >&2; exit 1; }
 [[ -x "$CLI" ]]    || die "llama-mtmd-cli not found - run BACKEND=$BACKEND ./scripts/build.sh first"
 [[ -f "$LM" ]]     || die "LM weights missing: $LM (run MODEL=$MODEL ./scripts/download.sh)"
 [[ -f "$MMPROJ" ]] || die "mmproj weights missing: $MMPROJ (run MODEL=$MODEL ./scripts/download.sh)"
-[[ -f "$IMAGE" ]]  || die "image missing: $IMAGE"
+[[ "$IMAGE" == http://* || "$IMAGE" == https://* || -f "$IMAGE" ]] || die "image missing: $IMAGE"
 
 export LD_LIBRARY_PATH="$(dirname "$CLI")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
@@ -51,14 +51,23 @@ echo "================================="
 
 STDERR_FILE=$(mktemp)
 STDOUT_FILE=$(mktemp)
-trap 'rm -f "$STDERR_FILE" "$STDOUT_FILE"' EXIT
+IMAGE_TMP=$(mktemp)
+trap 'rm -f "$STDERR_FILE" "$STDOUT_FILE" "$IMAGE_TMP"' EXIT
+
+# llama-mtmd-cli only reads local files, so http(s) images are downloaded first.
+IMAGE_FILE="$IMAGE"
+if [[ "$IMAGE" == http://* || "$IMAGE" == https://* ]]; then
+  command -v curl >/dev/null || die "curl not found - needed to download $IMAGE"
+  curl -fsSL "$IMAGE" -o "$IMAGE_TMP" || die "could not download image: $IMAGE"
+  IMAGE_FILE="$IMAGE_TMP"
+fi
 
 # --jinja uses the chat template embedded in the GGUF (non-thinking by default).
 set +e
 "$CLI" \
   -m "$LM" \
   --mmproj "$MMPROJ" \
-  --image "$IMAGE" \
+  --image "$IMAGE_FILE" \
   -p "$PROMPT" \
   -n "$MAX_TOKENS" \
   "${SAMPLING[@]}" \

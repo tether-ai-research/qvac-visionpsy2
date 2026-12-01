@@ -85,8 +85,9 @@ Both are fine-tuned from [Qwen/Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5
 architecture (`Qwen3_5ForConditionalGeneration`). They run on **stock** transformers, vLLM and
 llama.cpp, with no custom modeling code, plugins or patches, and the GGUF builds also run on the
 [QVAC SDK](https://github.com/tetherto/qvac).
-The GGUF repos ship the language model in several quantizations (`q4_k_m-imat`, recommended and the default
-in the scripts, plus `q5_k_m-imat`, `q8_0`, `bf16`, ...) and a shared Q8_0 vision projector (mmproj).
+Each GGUF repo ships the language model in several quantizations (`q4_k_m-imat`, recommended and the default
+in the scripts, plus `q5_k_m-imat`, `q8_0`, `bf16`, ...) and a Q8_0 vision projector (mmproj) for that model,
+used with all of them.
 
 ---
 
@@ -426,8 +427,9 @@ python hf-inference/usage_inference.py \
 IMAGE=/path/to/my.jpg PROMPT="Read all the text." MAX_TOKENS=512 ./vllm-inference/scripts/infer.sh
 ```
 
-The shell scripts resolve relative paths from their own folder (`vllm-inference/` or
-`llama-cpp-inference/`), so pass absolute paths when you call them from the repository root.
+The `infer.sh` scripts and the llama.cpp `serve.sh` resolve relative paths from their own folder
+(`vllm-inference/` or `llama-cpp-inference/`); the vLLM `serve.sh` resolves them from the folder you run
+it in. Absolute paths work with every script.
 
 **Query the server from another machine**
 
