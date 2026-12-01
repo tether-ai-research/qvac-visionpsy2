@@ -12,15 +12,15 @@ pip install -r requirements.txt      # transformers >= 5.9 (Qwen3.5 support)
 ## Run
 
 ```bash
-python usage_inference.py                                    # VisionPsy2-490M, ../assets/demo.jpg
-python usage_inference.py --model 850M
+python usage_inference.py                                    # VisionPsy2-850M, ../assets/demo.jpg
+python usage_inference.py --model 490M
 python usage_inference.py --image https://example.com/receipt.jpg --prompt "What is the total?"
-python usage_inference.py --model /path/to/local/VisionPsy2-490M --max-new-tokens 512
+python usage_inference.py --model /path/to/local/VisionPsy2-850M --max-new-tokens 512
 ```
 
 | Flag | Default | Meaning |
 |------|---------|---------|
-| `--model` | `490M` | `490M`, `850M`, a Hub repo id, or a local folder |
+| `--model` | `850M` | `850M`, `490M`, a Hub repo id, or a local folder |
 | `--image` | `../assets/demo.jpg` | local path or http(s) URL |
 | `--prompt` | `Please describe the image.` | user question |
 | `--max-new-tokens` | `256` | generation budget |
@@ -33,7 +33,7 @@ python usage_inference.py --model /path/to/local/VisionPsy2-490M --max-new-token
 import torch
 from transformers import AutoModelForImageTextToText, AutoProcessor
 
-model_id = "qvac/VisionPsy2-490M"  # or qvac/VisionPsy2-850M
+model_id = "qvac/VisionPsy2-850M"  # or qvac/VisionPsy2-490M
 processor = AutoProcessor.from_pretrained(model_id)
 model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=torch.bfloat16, device_map="auto")
 

@@ -1,7 +1,7 @@
 # VisionPsy2 - shared settings for the vLLM scripts.
-# Pick the model with MODEL=490M (default) or MODEL=850M, or point CKPT at a
+# Pick the model with MODEL=850M (default) or MODEL=490M, or point CKPT at a
 # Hub repo id / local folder directly.
-MODEL="${MODEL:-490M}"
+MODEL="${MODEL:-850M}"
 case "${MODEL^^}" in
   490M) MODEL_NAME="VisionPsy2-490M" ;;
   850M) MODEL_NAME="VisionPsy2-850M" ;;

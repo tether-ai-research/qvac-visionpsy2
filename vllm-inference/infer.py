@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 """VisionPsy2 - one-shot image + prompt inference with the vLLM offline engine.
 
-    python infer.py                                       # VisionPsy2-490M, demo image
-    python infer.py --ckpt qvac/VisionPsy2-850M --image my.jpg --prompt "Read the text."
+    python infer.py                                       # VisionPsy2-850M, demo image
+    python infer.py --ckpt qvac/VisionPsy2-490M --image my.jpg --prompt "Read the text."
     python infer.py --sample                              # Qwen3.5 non-thinking sampling
 """
 import argparse
@@ -23,7 +23,7 @@ def image_url(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--ckpt", default="qvac/VisionPsy2-490M", help="Hub repo id or local folder")
+    ap.add_argument("--ckpt", default="qvac/VisionPsy2-850M", help="Hub repo id or local folder")
     ap.add_argument("--image", default=osp.join(ROOT, "..", "assets", "demo.jpg"),
                     help="local path or http(s) URL")
     ap.add_argument("--prompt", default="Please describe the image.")

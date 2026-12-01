@@ -193,8 +193,8 @@ git clone https://github.com/tether-ai-research/qvac-visionpsy2.git
 cd qvac-visionpsy2
 ```
 
-Every script defaults to **VisionPsy2-490M** and the demo image [`assets/demo.jpg`](assets/demo.jpg).
-Select the larger model with `--model 850M` (Transformers) or `MODEL=850M` (vLLM / llama.cpp scripts).
+Every script defaults to **VisionPsy2-850M** and the demo image [`assets/demo.jpg`](assets/demo.jpg).
+Select the smaller model with `--model 490M` (Transformers) or `MODEL=490M` (vLLM / llama.cpp scripts).
 
 <details open>
 <summary><b>🤗 Transformers (reference, easiest)</b></summary>
@@ -205,8 +205,8 @@ Requires Python ≥ 3.10, `transformers>=5.9`, PyTorch ≥ 2.4 and `torchvision`
 cd hf-inference
 pip install -r requirements.txt
 
-python usage_inference.py                       # VisionPsy2-490M
-python usage_inference.py --model 850M --image my.jpg --prompt "What does the sign say?"
+python usage_inference.py                       # VisionPsy2-850M
+python usage_inference.py --model 490M --image my.jpg --prompt "What does the sign say?"
 ```
 
 Or use the standard Transformers API directly (run from `hf-inference/`):
@@ -243,11 +243,11 @@ print(processor.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_token
 cd vllm-inference
 ./scripts/setup.sh && source .venv/bin/activate   # venv with vllm==0.25.1
 
-./scripts/infer.sh                                # one-shot, VisionPsy2-490M
-MODEL=850M ./scripts/infer.sh
+./scripts/infer.sh                                # one-shot, VisionPsy2-850M
+MODEL=490M ./scripts/infer.sh
 
-MODEL=850M ./scripts/serve.sh                     # OpenAI-compatible server on 127.0.0.1:8000
-python client.py --model VisionPsy2-850M          # query it
+./scripts/serve.sh                                # OpenAI-compatible server on 127.0.0.1:8000
+python client.py                                  # query it
 ```
 
 **📖 [Full vLLM guide](./vllm-inference/README.md)**
@@ -260,10 +260,10 @@ python client.py --model VisionPsy2-850M          # query it
 ```bash
 cd llama-cpp-inference
 ./scripts/build.sh                    # clones upstream llama.cpp (pinned tag) and builds it; CUDA_ARCH=90 by default
-./scripts/download.sh                 # GGUF pair for VisionPsy2-490M -> models/490M/
+./scripts/download.sh                 # GGUF pair for VisionPsy2-850M -> models/850M/
 ./scripts/infer.sh                    # one-shot image + prompt
 
-MODEL=850M ./scripts/download.sh && MODEL=850M ./scripts/infer.sh
+MODEL=490M ./scripts/download.sh && MODEL=490M ./scripts/infer.sh
 BACKEND=cpu ./scripts/build.sh && BACKEND=cpu ./scripts/infer.sh   # CPU only
 ```
 
@@ -277,7 +277,7 @@ BACKEND=cpu ./scripts/build.sh && BACKEND=cpu ./scripts/infer.sh   # CPU only
 The GGUF files run on the [QVAC SDK](https://github.com/tetherto/qvac) (tested with @qvac/sdk 0.24.0) for
 fully private on-device inference on phones, laptops and desktops. Several SDK defaults differ from the
 settings VisionPsy2 was evaluated with, so set them as shown below to get the same results as llama.cpp.
-For VisionPsy2-850M, replace `490M` with `850M` in the file names. `image.jpg` can be any image, for
+For VisionPsy2-490M, replace `850M` with `490M` in the file names. `image.jpg` can be any image, for
 example [`assets/demo.jpg`](assets/demo.jpg).
 
 ```bash
@@ -291,8 +291,8 @@ npm i @qvac/sdk@0.24.0 bare-runtime-linux-x64
 
 # 3. Download the model and its vision projector
 hf auth login   # if the repo is private
-hf download qvac/VisionPsy2-490M-GGUF \
-    VisionPsy2-490M-q4_k_m-imat.gguf mmproj-VisionPsy2-490M-q8.gguf --local-dir ./models
+hf download qvac/VisionPsy2-850M-GGUF \
+    VisionPsy2-850M-q4_k_m-imat.gguf mmproj-VisionPsy2-850M-q8.gguf --local-dir ./models
 ```
 
 ```javascript
@@ -301,10 +301,10 @@ import { loadModel, completion, unloadModel, VERBOSITY } from "@qvac/sdk";
 import { resolve } from "node:path";
 
 const modelId = await loadModel({
-  modelSrc: resolve("./models/VisionPsy2-490M-q4_k_m-imat.gguf"),
+  modelSrc: resolve("./models/VisionPsy2-850M-q4_k_m-imat.gguf"),
   modelType: "llamacpp-completion",
   modelConfig: {
-    projectionModelSrc: resolve("./models/mmproj-VisionPsy2-490M-q8.gguf"),
+    projectionModelSrc: resolve("./models/mmproj-VisionPsy2-850M-q8.gguf"),
     device: "gpu",                 // "cpu" on machines without a supported GPU
     ctx_size: 131072,              // as in our benchmarks; SDK default is 1024
     "image-min-tokens": 16,        // visual-token budget the model was trained with
@@ -414,9 +414,9 @@ LM=/path/to/model.gguf MMPROJ=/path/to/mmproj.gguf ./llama-cpp-inference/scripts
 **Use your own image and prompt**
 
 ```bash
-python hf-inference/usage_inference.py --model 850M \
+python hf-inference/usage_inference.py \
   --image https://example.com/receipt.jpg --prompt "What is the total amount?"
-MODEL=850M IMAGE=/path/to/my.jpg PROMPT="Read all the text." MAX_TOKENS=512 ./vllm-inference/scripts/infer.sh
+IMAGE=/path/to/my.jpg PROMPT="Read all the text." MAX_TOKENS=512 ./vllm-inference/scripts/infer.sh
 ```
 
 The shell scripts resolve relative paths from their own folder (`vllm-inference/` or
@@ -428,9 +428,9 @@ Both `serve.sh` scripts listen on `127.0.0.1` by default. To expose one on your 
 `HOST` and an `API_KEY`, and pass the same key to the client:
 
 ```bash
-HOST=0.0.0.0 API_KEY=my-secret MODEL=850M ./vllm-inference/scripts/serve.sh
+HOST=0.0.0.0 API_KEY=my-secret ./vllm-inference/scripts/serve.sh
 python vllm-inference/client.py --base-url http://<server>:8000/v1 --api-key my-secret \
-  --model VisionPsy2-850M --image my.jpg --prompt "Describe the image."
+  --image my.jpg --prompt "Describe the image."
 ```
 
 ---

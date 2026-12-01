@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 """VisionPsy2 - image + prompt inference with Hugging Face transformers.
 
-    python usage_inference.py                                  # VisionPsy2-490M, demo image
-    python usage_inference.py --model 850M --image my.jpg --prompt "What does the sign say?"
+    python usage_inference.py                                  # VisionPsy2-850M, demo image
+    python usage_inference.py --model 490M --image my.jpg --prompt "What does the sign say?"
     python usage_inference.py --model /path/to/local/checkpoint --sample
 
-`--model` accepts a size shortcut (490M / 850M), a Hub repo id, or a local folder.
+`--model` accepts a size shortcut (850M / 490M), a Hub repo id, or a local folder.
 """
 import argparse
 import os.path as osp
@@ -24,7 +24,7 @@ SAMPLING = dict(do_sample=True, temperature=0.7, top_p=0.8, top_k=20)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", default="490M", help="490M | 850M | Hub repo id | local folder")
+    ap.add_argument("--model", default="850M", help="850M | 490M | Hub repo id | local folder")
     ap.add_argument("--image", default=osp.join(ROOT, "..", "assets", "demo.jpg"),
                     help="local path or http(s) URL")
     ap.add_argument("--prompt", default="Please describe the image.")
