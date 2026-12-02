@@ -309,7 +309,7 @@ const modelId = await loadModel({
     projectionModelSrc: resolve("./models/mmproj-VisionPsy2-850M-q8.gguf"),
     device: "gpu",                 // "cpu" on machines without a supported GPU
     ctx_size: 131072,              // as in our benchmarks; SDK default is 1024
-    "image-min-tokens": 16,        // visual-token budget the model was trained with
+    "image-min-tokens": 64,        // visual-token budget the model was trained with
     "image-max-tokens": 16384,     //   (SDK defaults: 8 and 4096)
     "image-max-megapixels": 1000,  // SDK default 50 rejects very large images
     image_tile_mode: "disabled",   // same image preprocessing as llama.cpp

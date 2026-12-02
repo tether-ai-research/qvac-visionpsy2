@@ -17,7 +17,7 @@ QUANT="${QUANT:-q4_k_m-imat}"
 LM_FILE="${MODEL_NAME}-${QUANT}.gguf"
 MMPROJ_FILE="mmproj-${MODEL_NAME}-q8.gguf"
 # Visual-token budget per image used in the evaluation.
-IMAGE_MIN_TOKENS="${IMAGE_MIN_TOKENS:-16}"
+IMAGE_MIN_TOKENS="${IMAGE_MIN_TOKENS:-64}"
 IMAGE_MAX_TOKENS="${IMAGE_MAX_TOKENS:-16384}"
 
 # Upstream llama.cpp release the scripts were tested with. Qwen3.5 (qwen35 LM
