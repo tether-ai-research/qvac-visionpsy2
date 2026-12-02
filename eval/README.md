@@ -98,7 +98,7 @@ eval/run_eval.sh --model VisionPsy2-490M --backend vllm --benchmarks MMStar POPE
 | `--stages` | run only some of `prepare infer score summary` |
 | `--judge-url` | use running judge server(s) serving Qwen/Qwen3.6-27B-FP8 instead of starting one (comma-separated `http://host:port/v1/chat/completions` URLs) |
 | `--judge-tp` | GPUs per judge server (default 1) |
-| `--model-path` | evaluate a local checkpoint folder or GGUF file instead of the Hugging Face release |
+| `--model-path` | evaluate a local checkpoint folder or GGUF file (relative or absolute path) instead of the Hugging Face release |
 | `--server-args` | extra arguments for the model servers |
 | `--max-parallel`, `--api-nproc` | client processes at the same time (16) and requests in flight per process (64 for vLLM, 4 for llama.cpp) |
 | `--port-base` | first port of the local servers (default 23300); change it to run two evaluations on one machine |
