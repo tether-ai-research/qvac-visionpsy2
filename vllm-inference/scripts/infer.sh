@@ -37,4 +37,4 @@ python infer.py \
   --image "$IMAGE" \
   --prompt "$PROMPT" \
   --max-tokens "$MAX_TOKENS" \
-  "${EXTRA[@]}"
+  ${EXTRA[@]+"${EXTRA[@]}"}

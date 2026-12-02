@@ -58,9 +58,9 @@ SAMPLE=1 ./scripts/infer.sh           # temp 0.7 / top_p 0.8 / top_k 20 / presen
 | `MODEL` | `850M` | `850M` or `490M` |
 | `QUANT` | `q4_k_m-imat` | language-model quantization (see table above) |
 | `LM`, `MMPROJ` | `models/<MODEL>/...` | explicit GGUF paths |
-| `IMAGE` / `PROMPT` | demo image / describe | input |
+| `IMAGE` / `PROMPT` | demo image / describe | input image (local path, or http(s) URL downloaded with `curl`) / prompt |
 | `MAX_TOKENS` / `CTX` | `256` / `131072` | generation budget / context |
-| `IMAGE_MIN_TOKENS` / `IMAGE_MAX_TOKENS` | `16` / `16384` | visual-token budget per image |
+| `IMAGE_MIN_TOKENS` / `IMAGE_MAX_TOKENS` | `64` / `16384` | visual-token budget per image |
 | `SAMPLE` | `0` | `1` = sample with `temp 0.7, top_p 0.8, top_k 20, presence_penalty 1.5` instead of greedy |
 | `NGL` / `THREADS` | `99` (CUDA), `0` (CPU) / `8` | GPU layers / CPU threads |
 
@@ -71,7 +71,7 @@ llama-mtmd-cli -m models/850M/VisionPsy2-850M-q4_k_m-imat.gguf \
   --mmproj models/850M/mmproj-VisionPsy2-850M-q8.gguf \
   --image ../assets/demo.jpg -p "Please describe the image." \
   -n 256 -c 131072 --temp 0 --jinja -ngl 99 \
-  --image-min-tokens 16 --image-max-tokens 16384
+  --image-min-tokens 64 --image-max-tokens 16384
 ```
 
 `--jinja` applies the chat template embedded in the GGUF, which runs the model in non-thinking mode.
