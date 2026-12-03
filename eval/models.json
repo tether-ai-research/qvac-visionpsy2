@@ -1,0 +1,18 @@
+{
+  "models": {
+    "VisionPsy2-850M": {
+      "hf": "qvac/VisionPsy2-850M",
+      "hf_revision": "b7281d837ca9cc9e76c956cdb37ee050ad0fffe8",
+      "gguf": "qvac/VisionPsy2-850M-GGUF",
+      "gguf_revision": "3a168bfe746bed171d34199423356138ca6a761c",
+      "quants": ["bf16", "q8_0", "q5_k_m", "q5_k_m-imat", "q4_k_m-imat", "iq4_xs-imat", "iq4_nl-imat", "q4_0"]
+    },
+    "VisionPsy2-490M": {
+      "hf": "qvac/VisionPsy2-490M",
+      "hf_revision": "5a6e1d464f8cda4cbef532d097f936200f7da27c",
+      "gguf": "qvac/VisionPsy2-490M-GGUF",
+      "gguf_revision": "d0297c2326354ebd044c1c6e0339bd5efedd7f56",
+      "quants": ["bf16", "fp32", "q8_0", "q5_k_m", "q5_k_m-imat", "q4_k_m-imat", "iq4_xs-imat", "iq4_nl-imat", "q4_0"]
+    }
+  }
+}
